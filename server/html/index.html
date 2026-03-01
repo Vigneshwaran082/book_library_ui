@@ -74,11 +74,15 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-6 mb-3">
+                                <div class="col-md-4 mb-3">
                                     <label for="isbn" class="form-label">ISBN</label>
                                     <input type="text" class="form-control" id="isbn">
                                 </div>
-                                <div class="col-md-6 mb-3">
+                                <div class="col-md-4 mb-3">
+                                    <label for="price" class="form-label">Price</label>
+                                    <input type="number" class="form-control" id="price" min="0" step="0.01">
+                                </div>
+                                <div class="col-md-4 mb-3">
                                     <label for="publishedYear" class="form-label">Published Year</label>
                                     <input type="number" class="form-control" id="publishedYear" min="1000" max="2024">
                                 </div>
@@ -125,6 +129,7 @@
                                         <th>Book Name</th>
                                         <th>Price</th>
                                         <th>Author</th>
+                                        <th>ISBN</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
@@ -255,29 +260,22 @@
 			console.log("Books available to display");
             noBooksMessage.style.display = 'none';
             container.innerHTML = books.map(book => `
-                <div class="col-md-6 col-lg-4 mb-3">
-                    <div class="card book-card h-100">
-                        <div class="card-body">
-                            <h6 class="card-title">${escapeHtml(book.title)}</h6>
-                            <p class="card-text">
-                                <small class="text-muted">by ${escapeHtml(book.author)}</small>
-                            </p>
-                            ${book.isbn ? `<p class="card-text"><small>ISBN: ${escapeHtml(book.isbn)}</small></p>` : ''}
-                            ${book.publishedYear ? `<p class="card-text"><small>Year: ${book.publishedYear}</small></p>` : ''}
-                            ${book.description ? `<p class="card-text">${escapeHtml(book.description)}</p>` : ''}
+                <tr>
+                    <td>${escapeHtml(book.title)}</td>
+                    <td>${book.price ? '$' + book.price : 'N/A'}</td>
+                    <td>${escapeHtml(book.author)}</td>
+                    <td>${book.isbn ? escapeHtml(book.isbn) : 'N/A'}</td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <button class="btn btn-outline-primary btn-sm" onclick="editBook(${book.id})">
+                                <i class="bi bi-pencil"></i> Edit
+                            </button>
+                            <button class="btn btn-outline-danger btn-sm" onclick="deleteBook(${book.id}, '${escapeHtml(book.title)}')">
+                                <i class="bi bi-trash"></i> Delete
+                            </button>
                         </div>
-                        <div class="card-footer bg-transparent">
-                            <div class="btn-group w-100" role="group">
-                                <button class="btn btn-outline-primary btn-sm" onclick="editBook(${book.id})">
-                                    <i class="bi bi-pencil"></i> Edit
-                                </button>
-                                <button class="btn btn-outline-danger btn-sm" onclick="deleteBook(${book.id}, '${escapeHtml(book.title)}')">
-                                    <i class="bi bi-trash"></i> Delete
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                    </td>
+                </tr>
             `).join('');
         }
 
@@ -296,6 +294,7 @@
                 title: document.getElementById('title').value.trim(),
                 author: document.getElementById('author').value.trim(),
                 isbn: document.getElementById('isbn').value.trim(),
+                price: document.getElementById('price').value ? parseFloat(document.getElementById('price').value) : null,
                 publishedYear: document.getElementById('publishedYear').value ? parseInt(document.getElementById('publishedYear').value) : null,
                 description: document.getElementById('description').value.trim()
             };
@@ -361,6 +360,7 @@
                 document.getElementById('title').value = book.title || '';
                 document.getElementById('author').value = book.author || '';
                 document.getElementById('isbn').value = book.isbn || '';
+                document.getElementById('price').value = book.price || '';
                 document.getElementById('publishedYear').value = book.publishedYear || '';
                 document.getElementById('description').value = book.description || '';
                 
