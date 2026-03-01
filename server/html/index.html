@@ -65,8 +65,8 @@
                             <input type="hidden" id="bookId" value="">
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label for="title" class="form-label">Title *</label>
-                                    <input type="text" class="form-control" id="title" required>
+                                    <label for="bookName" class="form-label">Title *</label>
+                                    <input type="text" class="form-control" id="bookName" required>
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label for="author" class="form-label">Author *</label>
@@ -76,7 +76,7 @@
                             <div class="row">
                                 <div class="col-md-4 mb-3">
                                     <label for="isbn" class="form-label">ISBN</label>
-                                    <input type="text" class="form-control" id="isbn">
+                                    <input type="text" class="form-control" disabled="true id="isbn" value="0">
                                 </div>
                                 <div class="col-md-4 mb-3">
                                     <label for="price" class="form-label">Price</label>
@@ -261,7 +261,7 @@
             noBooksMessage.style.display = 'none';
             container.innerHTML = books.map(book => `
                 <tr>
-                    <td>${escapeHtml(book.title)}</td>
+                    <td>${escapeHtml(book.bookName)}</td>
                     <td>${book.price ? '$' + book.price : 'N/A'}</td>
                     <td>${escapeHtml(book.author)}</td>
                     <td>${book.isbn ? escapeHtml(book.isbn) : 'N/A'}</td>
@@ -270,7 +270,7 @@
                             <button class="btn btn-outline-primary btn-sm" onclick="editBook(${book.id})">
                                 <i class="bi bi-pencil"></i> Edit
                             </button>
-                            <button class="btn btn-outline-danger btn-sm" onclick="deleteBook(${book.id}, '${escapeHtml(book.title)}')">
+                            <button class="btn btn-outline-danger btn-sm" onclick="deleteBook(${book.id}, '${escapeHtml(book.bookName)}')">
                                 <i class="bi bi-trash"></i> Delete
                             </button>
                         </div>
@@ -291,9 +291,9 @@
             event.preventDefault();
             
             const formData = {
-                title: document.getElementById('title').value.trim(),
+                bookName: document.getElementById('bookName').value.trim(),
                 author: document.getElementById('author').value.trim(),
-                isbn: document.getElementById('isbn').value.trim(),
+                //isbn: document.getElementById('isbn').value.trim(),
                 price: document.getElementById('price').value ? parseFloat(document.getElementById('price').value) : null,
                 publishedYear: document.getElementById('publishedYear').value ? parseInt(document.getElementById('publishedYear').value) : null,
                 description: document.getElementById('description').value.trim()
@@ -357,9 +357,8 @@
                 
                 // Populate form with book data
                 document.getElementById('bookId').value = book.id;
-                document.getElementById('title').value = book.title || '';
+                document.getElementById('bookName').value = book.bookName || '';
                 document.getElementById('author').value = book.author || '';
-                document.getElementById('isbn').value = book.isbn || '';
                 document.getElementById('price').value = book.price || '';
                 document.getElementById('publishedYear').value = book.publishedYear || '';
                 document.getElementById('description').value = book.description || '';
@@ -395,9 +394,9 @@
         }
 
         // Delete book
-        function deleteBook(id, title) {
+        function deleteBook(id, bookName) {
             currentEditId = id;
-            document.getElementById('deleteBookTitle').textContent = title;
+            document.getElementById('deleteBookTitle').textContent = bookName;
             deleteModal.show();
         }
 
